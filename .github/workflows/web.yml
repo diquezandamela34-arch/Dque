@@ -1,7 +1,8 @@
-# Publica a versão Web no GitHub Pages (Settings > Pages > Source: GitHub Actions).
+# Publica a versão Web no GitHub Pages.
+# Só corre à mão (Actions > Versao Web > Run workflow), porque o GitHub Pages gratuito
+# só funciona em repositórios públicos. Antes, active Settings > Pages > Source: GitHub Actions.
 name: Versao Web
 on:
-  push: { branches: [main] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
 jobs:

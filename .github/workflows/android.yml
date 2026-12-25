@@ -1,9 +1,11 @@
 # Gera o APK do QuimiMoz no GitHub (não é preciso instalar o Android Studio).
-# Em cada envio para o ramo main, ou ao carregar em "Run workflow", o APK fica em Actions > (execução) > Artifacts.
+# Corre em cada envio para o ramo main, ou ao carregar em "Run workflow".
+# O APK fica em Releases > "QuimiMoz (versão de teste)" e também em Actions > (execução) > Artifacts.
 name: APK Android
 on:
   push: { branches: [main] }
   workflow_dispatch:
+permissions: { contents: write }
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -19,7 +21,13 @@ jobs:
       - name: Compilar APK de teste
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk QuimiMoz.apk
       - uses: actions/upload-artifact@v4
-        with:
-          name: QuimiMoz-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+        with: { name: QuimiMoz-apk, path: QuimiMoz.apk }
+      - name: Publicar em Releases
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release delete teste --yes --cleanup-tag || true
+          gh release create teste QuimiMoz.apk --target "$GITHUB_SHA" --prerelease \
+            --title "QuimiMoz (versão de teste)" \
+            --notes "APK de teste gerado automaticamente a partir do commit ${GITHUB_SHA::7}."
