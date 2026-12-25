@@ -25,7 +25,7 @@ export default function Definicoes() {
         <h3>Sincronização com o servidor</h3>
         <p className="muted small">Opcional. O aplicativo funciona sem servidor. Se activar, envia a escola, a classe, a experiência e o progresso, com um código do aparelho. O nome não é enviado.</p>
         <label>Endereço da API
-          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="http://192.168.1.10/quimimoz/api" inputMode="url" autoCapitalize="off" /></label>
+          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="http://192.168.1.92/phpMyAdmin/quimimoz-api" inputMode="url" autoCapitalize="off" /></label>
         <div className="widget-bar">
           <button className="btn sec" disabled={!url || ocupado} onClick={testar}>Testar ligação</button>
           <button className="btn" disabled={!url || ocupado} onClick={enviar}>Sincronizar agora</button>

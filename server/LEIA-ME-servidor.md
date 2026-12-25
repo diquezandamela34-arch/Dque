@@ -30,3 +30,15 @@ Assim, os aparelhos ligados à rede de casa sincronizam com o NAS. Para os profe
 - Mantenha o sistema do NAS actualizado e uma senha forte no painel.
 - Não exponha o painel de administração do NAS à internet.
 - Guarde o `config.php` fora de partilhas públicas.
+
+## Instalação feita no My Cloud EX2 Ultra (25/12/2026)
+
+- Sistema: My Cloud OS 5, firmware 5.33.103; MariaDB 10.5.19 (só aceita ligações do próprio NAS); PHP 7.4.33.
+- phpMyAdmin instalado pela App Store: `http://192.168.1.92/phpMyAdmin/`
+- Base de dados `quimimoz` com as tabelas `dispositivos` e `eventos`; utilizador `quimimoz`@`localhost` só com SELECT, INSERT e UPDATE.
+- API em `/mnt/HD/HD_a2/Nas_Prog/phpMyAdmin/phpMyAdmin/quimimoz-api/`, servida em `http://192.168.1.92/phpMyAdmin/quimimoz-api/`. Fica no disco, por isso resiste a reinícios; se o phpMyAdmin for desinstalado, a pasta desaparece e é preciso voltar a correr o `instalar_api.bat`.
+- No aplicativo: *Definições > Sincronização*, endereço `http://192.168.1.92/phpMyAdmin/quimimoz-api`.
+- Resumo para o investigador: `http://192.168.1.92/phpMyAdmin/quimimoz-api/resumo.php?chave=A-SUA-CHAVE`.
+- Para actualizar a API: substituir os ficheiros em `api/` e correr `ferramentas/instalar_api.bat` (pede a senha da base, a chave e a senha do SSH).
+
+Pendentes de segurança: pôr senha ao utilizador `root` do MariaDB no phpMyAdmin; desligar o SSH quando não estiver a ser usado; reservar no router o IP 192.168.1.92 para o NAS, porque o NAS recebe o endereço por DHCP e ele pode mudar.
