@@ -41,4 +41,4 @@ Assim, os aparelhos ligados à rede de casa sincronizam com o NAS. Para os profe
 - Resumo para o investigador: `http://192.168.1.92/phpMyAdmin/quimimoz-api/resumo.php?chave=A-SUA-CHAVE`.
 - Para actualizar a API: substituir os ficheiros em `api/` e correr `ferramentas/instalar_api.bat` (pede a senha da base, a chave e a senha do SSH).
 
-Pendentes de segurança: pôr senha ao utilizador `root` do MariaDB no phpMyAdmin; desligar o SSH quando não estiver a ser usado; reservar no router o IP 192.168.1.92 para o NAS, porque o NAS recebe o endereço por DHCP e ele pode mudar.
+Boas práticas: senha no utilizador `root` do MariaDB; SSH desligado quando não estiver a ser usado; IP do NAS reservado no router, porque o NAS recebe o endereço por DHCP e ele pode mudar.
